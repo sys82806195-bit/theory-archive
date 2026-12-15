@@ -97,7 +97,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <p>CONTACT<br><a href="https://yeseulthesis.blogspot.com">Research blog</a></p>
       <div class="angel">
         <p class="mute">Seen from above</p>
-        <canvas id="ang" aria-label="Interactive field of grey points; points near the pointer gather colour the longer it stays" role="img"></canvas>
+        <canvas id="ang" aria-label="Interactive field of grey points; points near the pointer grow darker the longer it stays" role="img"></canvas>
         <p class="say" id="say">The angels in Wim Wenders's <i>Wings of Desire</i> (1987) hear every thought and watch every street, yet feel nothing. Stay still on the field.</p>
         <p class="mute">Wenders, W. (Director). (1987). <i>Der Himmel über Berlin</i> [Film].</p>
       </div>
@@ -326,7 +326,7 @@ const IMG={'breath':'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
   board.querySelectorAll('.node').forEach(n=>{const id=n.id.slice(3);n.addEventListener('mouseenter',()=>focus(id));n.addEventListener('focus',()=>focus(id));n.addEventListener('click',()=>focus(id))});
   board.addEventListener('mouseleave',()=>focus(null));
 
-  // Wings of Desire field: grey, watched from above; colour gathers where the pointer stays and fades when it leaves
+  // Wings of Desire field: grey, watched from above; ink gathers where the pointer stays and fades when it leaves
   {
     const cv=document.getElementById('ang'),cx=cv.getContext('2d'),say=document.getElementById('say');
     const lines=[say.innerHTML,'One of them gives up eternity to feel weight, cold, and the warmth of a cup in his hands.','Sensation arrives slowly. It needs someone to stay.'];
@@ -342,7 +342,7 @@ const IMG={'breath':'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
         const dx=q.x*W-px,dy=q.y*H-py,near=inside?Math.max(0,1-Math.hypot(dx,dy)/(W*.28)):0;
         heat[i]=Math.min(1,Math.max(0,heat[i]+near*dwell*.03-.004));total+=heat[i];
         const h=heat[i],wob=still?0:Math.sin(t/900+q.p)*1.2*(1-h);
-        cx.fillStyle=h>.02?`hsl(${8+h*30},${h*85}%,${52-h*8}%)`:c;cx.globalAlpha=.28+h*.72;
+        cx.fillStyle=c;cx.globalAlpha=.25+h*.75;
         cx.beginPath();cx.arc(q.x*W+wob,q.y*H,1.1+h*2.6,0,6.283);cx.fill();
       });
       cx.globalAlpha=1;
